@@ -1,0 +1,161 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sistema:
+    name: Sistema completo y seguridad
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Credenciales efímeras independientes
+        run: python scripts/init_env.py --name elegidos-ci
+      - name: Frontend, lint, build y dependencias
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          npm audit --audit-level=low
+          npx playwright install --with-deps chromium
+      - name: Exportar árbol público y verificar secretos locales
+        run: |
+          mkdir -p /tmp/elegidos-public-tree
+          git archive HEAD | tar -x -C /tmp/elegidos-public-tree
+          python scripts/check_publication.py --tree /tmp/elegidos-public-tree --env-file .env
+          python scripts/check_publication.py --tree frontend/dist --env-file .env
+      - name: Gitleaks sobre el árbol que se publica
+        env:
+          VERSION: '8.30.1'
+        run: |
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_checksums.txt" -o /tmp/gitleaks-checksums.txt
+          EXPECTED="$(awk '/gitleaks_8.30.1_linux_x64.tar.gz$/ {print $1}' /tmp/gitleaks-checksums.txt)"
+          test -n "$EXPECTED"
+          echo "$EXPECTED  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          /tmp/gitleaks dir /tmp/elegidos-public-tree --redact --no-banner
+          /tmp/gitleaks dir frontend/dist --redact --no-banner
+      - name: Levantar servicios aislados
+        run: docker compose up -d --build --wait
+      - name: Django, migraciones y PostgreSQL
+        run: |
+          docker compose exec -T backend python manage.py check
+          docker compose exec -T backend python manage.py makemigrations --check --dry-run
+          docker compose exec -T backend python manage.py shell -c "from django.db import connection; connection.ensure_connection(); assert connection.vendor == 'postgresql'; print('PostgreSQL verificado')"
+      - name: Suite completa del backend
+        run: docker compose exec -T backend python manage.py test core --noinput --verbosity 2
+      - name: Datos ficticios e idempotencia
+        run: |
+          docker compose exec -T backend python manage.py seed_demo
+          docker compose exec -T backend python manage.py seed_demo
+      - name: Navegador, accesibilidad y votos duplicados
+        working-directory: frontend
+        run: npm run test:e2e
+      - name: Detener únicamente el proyecto de CI
+        if: always()
+        run: docker compose down --volumes --remove-orphans
+
+  migraciones:
+    name: Backend - actualización de base existente
+    runs-on: ubuntu-latest
+
+    # Las pruebas de arriba parten de una base vacía. Este job reproduce lo que pasa
+    # en producción: migra la base con el commit anterior, le carga datos y luego
+    # aplica las migraciones del commit nuevo encima. Detecta, por ejemplo, cambios
+    # de modelo de usuario o migraciones que fallan con datos existentes.
+    env:
+      DJANGO_SECRET_KEY: ci-only-key-not-for-production-2026
+      DJANGO_DEBUG: 'False'
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,testserver
+      POSTGRES_DB: elegidos_upgrade
+      POSTGRES_USER: elegidos_ci
+      POSTGRES_PASSWORD: ci-only-password-not-for-production
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: '5432'
+      # Datos del superusuario de prueba (sirven para el modelo de usuario estándar y para Cuenta)
+      DJANGO_SUPERUSER_PASSWORD: ci-only-superuser-password
+      DJANGO_SUPERUSER_USERNAME: admin_ci
+      DJANGO_SUPERUSER_EMAIL: admin_ci@example.test
+      DJANGO_SUPERUSER_CORREO: admin_ci@example.test
+      DJANGO_SUPERUSER_NOMBRE_VISIBLE: Admin CI
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: elegidos_upgrade
+          POSTGRES_USER: elegidos_ci
+          POSTGRES_PASSWORD: ci-only-password-not-for-production
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U elegidos_ci -d elegidos_upgrade"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
+
+    steps:
+      - name: Obtener repositorio con historial
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Elegir commit base
+        id: base
+        env:
+          ANTES_PUSH: ${{ github.event.before }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+        run: |
+          BASE="${BASE_PR:-$ANTES_PUSH}"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE="$(git rev-parse HEAD~1 2>/dev/null || true)"
+          fi
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null \
+             || ! git cat-file -e "$BASE:backend/manage.py" 2>/dev/null; then
+            echo "Sin commit base con backend: se omite la prueba de actualización."
+            echo "sha=" >> "$GITHUB_OUTPUT"
+          else
+            echo "Commit base: $(git log -1 --oneline "$BASE")"
+            echo "sha=$BASE" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Migrar la base con el commit anterior y cargar datos
+        if: steps.base.outputs.sha != ''
+        run: |
+          git worktree add ../base "${{ steps.base.outputs.sha }}"
+          cd ../base/backend
+          python -m pip install -r requirements.txt
+          python manage.py migrate --noinput
+          python manage.py createsuperuser --noinput
+          if python manage.py help cargar_catalogo_academico > /dev/null 2>&1; then
+            python manage.py cargar_catalogo_academico --periodo CI-2026-2 --nombre-periodo "Periodo de prueba CI"
+          fi
+
+      - name: Aplicar las migraciones del commit nuevo sobre esa base
+        if: steps.base.outputs.sha != ''
+        working-directory: backend
+        run: |
+          python -m pip install -r requirements.txt
+          python manage.py migrate --noinput
+          python manage.py check
+          python manage.py makemigrations --check --dry-run

@@ -1,0 +1,6 @@
+:root { --red: #DA291C; --gray: #3D3935; --muted: #59636f; --border: #e5e8eb; --card-border: #d9e0e6; font-family: 'Century Gothic', 'Segoe UI', Arial, Helvetica, sans-serif; color: var(--gray); background: #fafafa; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; background: #fafafa; }
+a { transition: color .2s ease, background-color .2s ease; }
+.hero h1, .info-card h2 { font-family: Arial, Helvetica, sans-serif; }

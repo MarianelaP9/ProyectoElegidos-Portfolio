@@ -1,0 +1,10 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<h1>Corregir perfil académico de {{ original.cuenta }}</h1>
+<p>La corrección conserva la cuenta y cualquier voto asociado. Debe indicar un motivo administrativo.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <input type="submit" value="Guardar corrección">
+</form>
+{% endblock %}

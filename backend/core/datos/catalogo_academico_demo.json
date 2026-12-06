@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "coverage": {
+    "campus": "Campus de demostración",
+    "study_mode": "Diurna",
+    "plan_reference": "Plan académico ficticio para pruebas de la muestra; no constituye un programa oficial.",
+    "plan_source_id": "ua_malla_diurna_2025",
+    "code_origin": "internal",
+    "selection_basis": "student_declaration",
+    "verifies_enrollment": false,
+    "selection_notice": "Declaro que curso este ramo durante el semestre. El catálogo es referencial y no acredita matrícula ni inscripción efectiva.",
+    "exclusions": [
+      "Datos demostrativos sin matrícula real ni estudiantes identificables.",
+      "Los códigos son internos y no acreditan inscripción.",
+      "El semestre curricular no determina el permiso de voto."
+    ]
+  },
+  "sources": {
+    "ua_carrera": {
+      "title": "Referencia académica ficticia 1",
+      "url": "https://academia.example.test/referencia-1.pdf",
+      "consulted_on": "2026-11-06",
+      "supports": "Procedencia ficticia del catálogo de demostración; no es una fuente institucional real."
+    },
+    "ua_malla_diurna_2025": {
+      "title": "Referencia académica ficticia 2",
+      "url": "https://academia.example.test/referencia-2.pdf",
+      "consulted_on": "2026-11-06",
+      "supports": "Procedencia ficticia del catálogo de demostración; no es una fuente institucional real."
+    }
+  },
+  "career": {
+    "code": "UA-ICI-PROV",
+    "name": "Ingeniería Civil Informática",
+    "source_id": "ua_carrera"
+  },
+  "courses": [
+    {
+      "code": "ICI25-S01-01",
+      "career_code": "UA-ICI-PROV",
+      "name": "Introducción a las Matemáticas",
+      "curricular_semester": 1,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S01-02",
+      "career_code": "UA-ICI-PROV",
+      "name": "Introducción a la Ingeniería",
+      "curricular_semester": 1,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S01-03",
+      "career_code": "UA-ICI-PROV",
+      "name": "Introducción a la Programación",
+      "curricular_semester": 1,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S01-04",
+      "career_code": "UA-ICI-PROV",
+      "name": "Fundamentos de Hardware",
+      "curricular_semester": 1,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S01-05",
+      "career_code": "UA-ICI-PROV",
+      "name": "Electivo de Desarrollo del Pensamiento",
+      "curricular_semester": 1,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S02-01",
+      "career_code": "UA-ICI-PROV",
+      "name": "Álgebra",
+      "curricular_semester": 2,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S02-02",
+      "career_code": "UA-ICI-PROV",
+      "name": "Cálculo I",
+      "curricular_semester": 2,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S02-03",
+      "career_code": "UA-ICI-PROV",
+      "name": "Química y Medio Ambiente",
+      "curricular_semester": 2,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S02-04",
+      "career_code": "UA-ICI-PROV",
+      "name": "Programación Orientada a Objetos",
+      "curricular_semester": 2,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S02-05",
+      "career_code": "UA-ICI-PROV",
+      "name": "Electivo de Comunicación",
+      "curricular_semester": 2,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S03-01",
+      "career_code": "UA-ICI-PROV",
+      "name": "Álgebra Lineal",
+      "curricular_semester": 3,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S03-02",
+      "career_code": "UA-ICI-PROV",
+      "name": "Cálculo II",
+      "curricular_semester": 3,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S03-03",
+      "career_code": "UA-ICI-PROV",
+      "name": "Física Mecánica",
+      "curricular_semester": 3,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S03-04",
+      "career_code": "UA-ICI-PROV",
+      "name": "Fundamentos de Estructuras de Datos",
+      "curricular_semester": 3,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S03-05",
+      "career_code": "UA-ICI-PROV",
+      "name": "Electivo de Comunicación",
+      "curricular_semester": 3,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S04-01",
+      "career_code": "UA-ICI-PROV",
+      "name": "Probabilidad y Estadística Computacional",
+      "curricular_semester": 4,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S04-02",
+      "career_code": "UA-ICI-PROV",
+      "name": "Cálculo III",
+      "curricular_semester": 4,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S04-03",
+      "career_code": "UA-ICI-PROV",
+      "name": "Redes y Comunicaciones",
+      "curricular_semester": 4,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S04-04",
+      "career_code": "UA-ICI-PROV",
+      "name": "Fundamentos de IoT",
+      "curricular_semester": 4,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S04-05",
+      "career_code": "UA-ICI-PROV",
+      "name": "Ciencia de Materiales para Electrónica Moderna",
+      "curricular_semester": 4,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S04-06",
+      "career_code": "UA-ICI-PROV",
+      "name": "Inglés I",
+      "curricular_semester": 4,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S05-01",
+      "career_code": "UA-ICI-PROV",
+      "name": "Ecuaciones Diferenciales",
+      "curricular_semester": 5,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S05-02",
+      "career_code": "UA-ICI-PROV",
+      "name": "Bases de Datos I",
+      "curricular_semester": 5,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S05-03",
+      "career_code": "UA-ICI-PROV",
+      "name": "Inferencia Estadística",
+      "curricular_semester": 5,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S05-04",
+      "career_code": "UA-ICI-PROV",
+      "name": "Análisis y Modelamiento de Sistemas",
+      "curricular_semester": 5,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S05-05",
+      "career_code": "UA-ICI-PROV",
+      "name": "Seguridad de Redes",
+      "curricular_semester": 5,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S05-06",
+      "career_code": "UA-ICI-PROV",
+      "name": "Inglés II",
+      "curricular_semester": 5,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S06-01",
+      "career_code": "UA-ICI-PROV",
+      "name": "Electricidad y Electromagnetismo",
+      "curricular_semester": 6,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S06-02",
+      "career_code": "UA-ICI-PROV",
+      "name": "Desarrollo de Aplicaciones Web",
+      "curricular_semester": 6,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S06-03",
+      "career_code": "UA-ICI-PROV",
+      "name": "Procesos Termodinámicos",
+      "curricular_semester": 6,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S06-04",
+      "career_code": "UA-ICI-PROV",
+      "name": "Big Data",
+      "curricular_semester": 6,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S06-05",
+      "career_code": "UA-ICI-PROV",
+      "name": "Base de Datos II",
+      "curricular_semester": 6,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S06-06",
+      "career_code": "UA-ICI-PROV",
+      "name": "Inglés III",
+      "curricular_semester": 6,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S07-01",
+      "career_code": "UA-ICI-PROV",
+      "name": "Ingeniería de Software",
+      "curricular_semester": 7,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S07-02",
+      "career_code": "UA-ICI-PROV",
+      "name": "Desarrollo de Aplicaciones Móviles",
+      "curricular_semester": 7,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S07-03",
+      "career_code": "UA-ICI-PROV",
+      "name": "Programación Científica",
+      "curricular_semester": 7,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S07-04",
+      "career_code": "UA-ICI-PROV",
+      "name": "Contabilidad y Costos",
+      "curricular_semester": 7,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S07-05",
+      "career_code": "UA-ICI-PROV",
+      "name": "Sistemas Operativos",
+      "curricular_semester": 7,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S07-06",
+      "career_code": "UA-ICI-PROV",
+      "name": "Inglés IV",
+      "curricular_semester": 7,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S08-01",
+      "career_code": "UA-ICI-PROV",
+      "name": "Arquitectura de Software",
+      "curricular_semester": 8,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S08-02",
+      "career_code": "UA-ICI-PROV",
+      "name": "Gestión de Proyectos Complejos",
+      "curricular_semester": 8,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S08-03",
+      "career_code": "UA-ICI-PROV",
+      "name": "Ciencia de Datos e Inteligencia de Negocios",
+      "curricular_semester": 8,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S08-04",
+      "career_code": "UA-ICI-PROV",
+      "name": "Machine Learning",
+      "curricular_semester": 8,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S08-05",
+      "career_code": "UA-ICI-PROV",
+      "name": "Consultoría Informática",
+      "curricular_semester": 8,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S08-06",
+      "career_code": "UA-ICI-PROV",
+      "name": "Electivo de Desarrollo Personal",
+      "curricular_semester": 8,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S08-07",
+      "career_code": "UA-ICI-PROV",
+      "name": "Práctica I",
+      "curricular_semester": 8,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S09-01",
+      "career_code": "UA-ICI-PROV",
+      "name": "Economía y Finanzas",
+      "curricular_semester": 9,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S09-02",
+      "career_code": "UA-ICI-PROV",
+      "name": "Formulación y Evaluación de Proyectos",
+      "curricular_semester": 9,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S09-03",
+      "career_code": "UA-ICI-PROV",
+      "name": "Inteligencia Artificial",
+      "curricular_semester": 9,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S09-04",
+      "career_code": "UA-ICI-PROV",
+      "name": "Infraestructura y Servicios Cloud",
+      "curricular_semester": 9,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S09-05",
+      "career_code": "UA-ICI-PROV",
+      "name": "Especialidad I",
+      "curricular_semester": 9,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S09-06",
+      "career_code": "UA-ICI-PROV",
+      "name": "Electivo de Ética",
+      "curricular_semester": 9,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S10-01",
+      "career_code": "UA-ICI-PROV",
+      "name": "Arquitectura Empresarial y Liderazgo Corporativo",
+      "curricular_semester": 10,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S10-02",
+      "career_code": "UA-ICI-PROV",
+      "name": "Derecho de Empresa y Legislación Laboral",
+      "curricular_semester": 10,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S10-03",
+      "career_code": "UA-ICI-PROV",
+      "name": "Especialidad II",
+      "curricular_semester": 10,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S10-04",
+      "career_code": "UA-ICI-PROV",
+      "name": "Especialidad III",
+      "curricular_semester": 10,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S10-05",
+      "career_code": "UA-ICI-PROV",
+      "name": "Trabajo de Título I",
+      "curricular_semester": 10,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S10-06",
+      "career_code": "UA-ICI-PROV",
+      "name": "Electivo de Responsabilidad Social",
+      "curricular_semester": 10,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S10-07",
+      "career_code": "UA-ICI-PROV",
+      "name": "Práctica II",
+      "curricular_semester": 10,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S11-01",
+      "career_code": "UA-ICI-PROV",
+      "name": "Especialidad IV",
+      "curricular_semester": 11,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    },
+    {
+      "code": "ICI25-S11-02",
+      "career_code": "UA-ICI-PROV",
+      "name": "Trabajo de Título II",
+      "curricular_semester": 11,
+      "source_id": "ua_malla_diurna_2025",
+      "source_page": 2
+    }
+  ]
+}

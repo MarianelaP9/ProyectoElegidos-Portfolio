@@ -1,0 +1,23 @@
+.gestion-votacion-page { max-width: 1000px; }
+.gestion-votacion-title { display: flex; align-items: center; gap: 12px; }
+.gestion-votacion-lead { max-width: 70ch; color: var(--muted); line-height: 1.6; }
+.gestion-votacion-rules { margin-top: 1.25rem; padding: 1rem 1.15rem 1.1rem; border: 1px solid var(--pe-border, #e2e6ed); border-left: 4px solid #9c1c13; border-radius: 10px; background: #fff; }
+.gestion-votacion-rules h2 { margin: 0 0 .6rem; font-size: 1.05rem; }
+.gestion-votacion-rules ul { margin: 0; padding-left: 1.15rem; }
+.gestion-votacion-rules li { color: #3d4652; line-height: 1.5; }
+.gestion-votacion-rules li + li { margin-top: .5rem; }
+.gestion-votacion-message { padding: .8rem 1rem; border: 1px solid #b7d9c0; border-radius: 8px; background: #eef9f0; color: #205c2d; }
+.gestion-votacion-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.gestion-votacion-card { padding: 1.25rem; border: 2px solid #d5dbe3; border-radius: 12px; background: #fff; color: #20232b; }
+.gestion-votacion-card.is-open { background: #e5f6ea; border-color: #1b8a44; }
+.gestion-votacion-card.is-closed { background: #fdecee; border-color: #d12636; }
+.gestion-votacion-card h2 { margin: .2rem 0 .8rem; color: #20232b; font-size: 1.25rem; }
+.gestion-votacion-card.is-open .gestion-votacion-status { color: #146b34; font-weight: 700; }
+.gestion-votacion-card.is-closed .gestion-votacion-status { color: #9d2433; font-weight: 700; }
+.gestion-votacion-category { margin: 0; color: var(--red); font-weight: 700; }
+.gestion-votacion-status { margin-bottom: .35rem; color: var(--muted); }
+.gestion-votacion-schedule, .gestion-votacion-effect { margin: 0 0 .7rem; color: #3d4652; line-height: 1.45; font-size: .95rem; }
+.gestion-votacion-action { min-height: 44px; padding: .65rem 1rem; border: 1px solid #8f1023; border-radius: 8px; background: #9c1c13; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.gestion-votacion-action:hover:not(:disabled) { background: #76150f; }
+.gestion-votacion-action:disabled { opacity: .65; cursor: not-allowed; }
+@media (max-width: 700px) { .gestion-votacion-grid { grid-template-columns: 1fr; } }

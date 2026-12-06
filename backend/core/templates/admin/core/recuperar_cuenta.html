@@ -1,0 +1,10 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<h1>Recuperar acceso de {{ original }}</h1>
+<p>La operación conservará la cuenta, perfil y votos; invalidará las sesiones existentes y generará una credencial temporal.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <input type="submit" value="Recuperar acceso">
+</form>
+{% endblock %}

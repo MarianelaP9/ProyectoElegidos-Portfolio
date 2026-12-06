@@ -1,0 +1,39 @@
+{% extends "admin/base_site.html" %}
+{% load tz %}
+
+{% block content %}
+<article style="max-width: 48rem; overflow-wrap: anywhere">
+  <p><strong>Vista privada.</strong> Las imágenes y los enlaces pendientes se muestran aquí para revisión.</p>
+  <p><a href="{% url 'admin:core_proyecto_change' proyecto.pk %}">Volver a la ficha en el Admin</a></p>
+  <h2>{{ proyecto.titulo }}</h2>
+  <p>{{ proyecto.resumen }}</p>
+  {{ proyecto.descripcion|linebreaks }}
+  {% if proyecto.stand %}
+    <h3>Stand</h3>
+    <p>{{ proyecto.stand.nombre }} · {{ proyecto.stand.ubicacion }}</p>
+    {% if proyecto.stand.presentacion_inicio %}
+      {% timezone proyecto.evento.zona_horaria %}
+        <p>{{ proyecto.stand.presentacion_inicio }} a {{ proyecto.stand.presentacion_fin }} ({{ proyecto.evento.zona_horaria }})</p>
+      {% endtimezone %}
+    {% endif %}
+  {% endif %}
+  <h3>Galería</h3>
+  {% for imagen in proyecto.imagenes.all %}
+    <figure style="margin: 0 0 1rem">
+      <img style="max-width: 100%; height: auto" loading="lazy"
+        src="{% url 'admin:core_proyecto_imagen_privada' proyecto.pk imagen.pk %}" alt="{{ imagen.texto_alternativo }}">
+      <figcaption>{{ imagen.texto_alternativo }}{% if not imagen.autorizada %} · Pendiente de autorización{% endif %}</figcaption>
+    </figure>
+  {% empty %}
+    <p>Sin imágenes.</p>
+  {% endfor %}
+  <h3>Enlaces</h3>
+  <ul>
+    {% for enlace in proyecto.enlaces.all %}
+      <li><a href="{{ enlace.url }}" rel="noreferrer">{{ enlace.etiqueta }}</a> ({{ enlace.get_tipo_display }}){% if not enlace.autorizado %} · Pendiente de autorización{% endif %}</li>
+    {% empty %}
+      <li>Enlace no disponible.</li>
+    {% endfor %}
+  </ul>
+</article>
+{% endblock %}

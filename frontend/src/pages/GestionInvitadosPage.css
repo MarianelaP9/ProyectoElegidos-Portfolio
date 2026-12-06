@@ -1,0 +1,23 @@
+.invitados-page { max-width: 1100px; }
+.invitados-form { display: grid; gap: .8rem; max-width: 34rem; margin: 1.5rem 0; }
+.invitados-form button, .invitados-heading button, .invitados-pages button { width: fit-content; }
+.invitados-heading { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.invitados-table-wrap { overflow-x: auto; }
+.invitados-table-wrap table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.invitados-table-wrap th, .invitados-table-wrap td { text-align: left; padding: .7rem; border-bottom: 1px solid #ddd; }
+.invitados-pages { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; }
+.invitados-page .invitados-download,
+.invitados-page .invitados-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem 1rem; border: 1px solid #8f1023; border-radius: 8px; background: #9c1c13; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: none; }
+.invitados-page .invitados-download:hover,
+.invitados-page .invitados-primary:hover:not(:disabled) { background: #76150f; color: #fff; }
+.invitados-page .invitados-primary:disabled { background: #752d32; border-color: #752d32; color: #fff; opacity: 1; cursor: not-allowed; }
+.invitados-page :is(.invitados-download, .invitados-primary):focus-visible { outline: 3px solid #167ac4; outline-offset: 3px; }
+.invitados-form { padding: 1.25rem; border: 1px solid #e6d4d5; border-radius: 12px; background: #fff9f9; }
+.invitados-form input[type=file] { max-width: 100%; }
+.invitados-form input[type=file]::file-selector-button { padding: .55rem .8rem; margin-right: .7rem; border: 1px solid #9c1c13; border-radius: 6px; background: #9c1c13; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.invitados-heading { margin-top: 2rem; }
+.invitados-table-wrap { border: 1px solid #e6d4d5; border-radius: 10px; }
+.invitados-table-wrap th { background: #9c1c13; color: #fff; }
+.invitados-table-wrap tbody tr:nth-child(even) { background: #f7f4f2; }
+.invitados-pages button { min-height: 44px; padding: .55rem .85rem; border: 1px solid #9c1c13; border-radius: 8px; background: #9c1c13; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.invitados-pages button:disabled { background: #752d32; border-color: #752d32; cursor: not-allowed; }

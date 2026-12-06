@@ -1,0 +1,8 @@
+# Optional override for independently provisioned infrastructure and your own HTTPS proxy.
+# docker compose --env-file .env.prod -f docker-compose.yml -f docker-compose.prod.yml config --quiet
+services:
+  backend:
+    env_file: .env.prod
+    environment:
+      DJANGO_DEBUG: 'False'
+      PORTFOLIO_DEMO: '0'

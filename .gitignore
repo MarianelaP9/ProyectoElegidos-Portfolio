@@ -1,0 +1,50 @@
+# Entornos y secretos (nunca subir)
+.env
+.env.*
+!.env.example
+!.env.prod.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.sqlite3
+backend/staticfiles/
+backend/media/
+backend/media-privada/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+*.log
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Evidencia local de Playwright
+frontend/test-results/
+frontend/playwright-report/
+test-results/
+
+# Pruebas y material de la auditoría local
+/ops/auditoria/
+/docs/auditoria-2026-11-11/
+
+# Credenciales y contexto efímeros de KAN-28
+/frontend/.kan28-state.json
+
+# Independent portfolio runtime and private artifacts
+backups/
+*.dump
+*.sql
+*.pem
+*.key
+*.p12
+*.pfx
+INFORME_PRIVADO*
+qa-private/

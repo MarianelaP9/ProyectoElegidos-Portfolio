@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>Evento: {{ evento.titulo }}. Total de votos registrados válidos: <strong>{{ total }}</strong>.</p>
+<p>Estos conteos son privados. La publicación se autoriza por separado en el evento.</p>
+<p>Cada voto vale uno. No hay desempate: los proyectos empatados conservan la misma cantidad de votos.</p>
+<table>
+  <thead><tr><th>Proyecto</th><th>Estado</th><th>Estudiantes</th><th>Emprendedores</th><th>Clientes</th><th>Tipo desconocido</th><th>Total</th></tr></thead>
+  <tbody>{% for fila in filas %}
+    <tr><td>{{ fila.title }}</td><td>{{ fila.publication_status }}</td><td>{{ fila.counts_by_type.student }}</td><td>{{ fila.counts_by_type.entrepreneur }}</td><td>{{ fila.counts_by_type.client }}</td><td>{{ fila.unknown_type_count }}</td><td>{{ fila.vote_count }}</td></tr>
+  {% empty %}<tr><td colspan="7">No hay proyectos en este evento.</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,18 @@
+.confirm-notice { max-width: 640px; margin: 20px 0 24px; }
+.confirm-notice-alert { padding: 20px 22px; border: 2px solid var(--ui-action, #b41429); border-left-width: 8px; border-radius: 10px; background: #fff5f6; }
+.confirm-notice-alert h2 { margin: 2px 0 6px; color: var(--ui-action, #b41429); font-size: clamp(20px, 4.6vw, 26px); line-height: 1.25; }
+.confirm-notice-kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6b1520; }
+.confirm-notice-email { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.confirm-notice-steps { margin: 18px 0; padding-left: 22px; line-height: 1.6; font-size: 16px; }
+.confirm-notice-steps li { margin-bottom: 8px; }
+.confirm-notice-steps li:nth-child(2) { padding: 6px 10px; border-radius: 8px; background: #fff4d6; list-style-position: inside; margin-left: -22px; }
+.confirm-notice-resend { padding: 16px 18px; border: 1px solid #e6e7eb; border-radius: 10px; background: #fff; }
+.confirm-notice-resend p { margin: 0 0 8px; }
+.confirm-notice-resend-title { font-weight: 700; }
+.confirm-notice-timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 20px; color: var(--ui-action, #b41429); }
+.confirm-notice-bar { height: 8px; margin: 4px 0 14px; border-radius: 999px; background: #eceef2; overflow: hidden; }
+.confirm-notice-bar span { display: block; height: 100%; background: var(--ui-action, #b41429); transition: width 1s linear; }
+.confirm-notice-button { min-height: 44px; }
+.confirm-notice-button:disabled { opacity: .55; cursor: not-allowed; }
+.confirm-notice-ok { margin-top: 10px; color: #146c2e; font-weight: 600; }
+.confirm-notice-alert h2:focus { outline: none; }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Invitación a la exposición de proyectos</title></head>
+<body style="margin:0;padding:24px;background:#f7f4f2;font-family:Arial,Helvetica,sans-serif;color:#222;line-height:1.5;">
+<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:8px;padding:28px;border-top:6px solid #9c1c13;">
+<p>Estimada/o {{ nombre }}:</p>
+<p>Le invitamos cordialmente a la exposición de proyectos desarrollados por estudiantes de la carrera de Ingeniería Civil Informática de la muestra académica.</p>
+<p>Durante la jornada, podrá conocer las soluciones de software creadas por nuestros estudiantes para abordar problemáticas académicas y de demostración, además de participar en la votación para elegir el proyecto que considere más interesante.</p>
+<h2 style="font-size:17px;color:#9c1c13;margin:24px 0 8px;">Información del evento</h2>
+<p style="margin:0;">
+<strong>Fecha:</strong> Consulte la programación del evento en la plataforma.<br>
+<strong>Lugar:</strong> Recinto académico de demostración; consulte la ficha del evento.<br>
+<strong>Dirección:</strong> Ubicación informada en la ficha del evento.<br>
+<strong>Acreditación:</strong> Según la programación del evento.<br>
+<strong>Inicio del evento:</strong> Según la programación del evento.
+</p>
+<h2 style="font-size:17px;color:#9c1c13;margin:24px 0 8px;">Acceso a la plataforma de votación</h2>
+{% if activacion %}
+<p>Confirme su correo institucional para activar su cuenta:</p>
+<p><a href="{{ activacion }}">Confirmar mi cuenta de estudiante</a></p>
+<p>El enlace vence en una hora y solo puede utilizarse una vez. Después podrá ingresar con la contraseña elegida al inscribirse.</p>
+{% else %}
+<p>Para emitir su voto, ingrese a la plataforma utilizando los siguientes datos personales de acceso:</p>
+<p style="background:#f7f4f2;border-radius:6px;padding:12px 16px;margin:0;">
+<strong>Enlace:</strong> <a href="{{ enlace }}" style="color:#9c1c13;">{{ enlace }}</a><br>
+<strong>Usuario:</strong> {{ usuario }}<br>
+<strong>Contraseña:</strong> <span style="font-family:Consolas,Menlo,monospace;">{{ clave }}</span>
+</p>
+<p>Ingrese por primera vez dentro de una hora desde el envío de esta invitación. Al ingresar dentro de ese plazo, su cuenta quedará validada y podrá seguir usando esta misma contraseña en sus próximos accesos. Si no ingresa a tiempo, deberá solicitar una nueva invitación.</p>
+{% endif %}
+<p>Le solicitamos mantener sus credenciales en reserva. Durante el evento se informarán las instrucciones y el período habilitado para votar.</p>
+<p>Agradecemos su participación en esta instancia académica y esperamos contar con su presencia.</p>
+<p style="margin-bottom:0;">Atentamente,<br>
+Organización de la Exposición de Proyectos<br>
+Carrera de Ingeniería Civil Informática<br>
+Muestra académica de proyectos</p>
+</div>
+</body>
+</html>

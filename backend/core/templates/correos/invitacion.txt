@@ -1,0 +1,37 @@
+{% autoescape off %}Estimada/o {{ nombre }}:
+
+Le invitamos cordialmente a la exposición de proyectos desarrollados por estudiantes de la carrera de Ingeniería Civil Informática de la muestra académica.
+
+Durante la jornada, podrá conocer las soluciones de software creadas por nuestros estudiantes para abordar problemáticas académicas y de demostración, además de participar en la votación para elegir el proyecto que considere más interesante.
+
+Información del evento
+Fecha: Consulte la programación del evento en la plataforma.
+Lugar: Recinto académico de demostración; consulte la ficha del evento.
+Dirección: Ubicación informada en la ficha del evento.
+Acreditación: Según la programación del evento.
+Inicio del evento: Según la programación del evento.
+
+Acceso a la plataforma de votación
+{% if activacion %}
+Confirme su correo institucional para activar su cuenta:
+{{ activacion }}
+El enlace vence en una hora y solo puede utilizarse una vez. Después podrá ingresar con la contraseña elegida al inscribirse.
+{% else %}
+Para emitir su voto, ingrese a la plataforma utilizando los siguientes datos personales de acceso:
+
+Enlace: {{ enlace }}
+Usuario: {{ usuario }}
+Contraseña: {{ clave }}
+
+Ingrese por primera vez dentro de una hora desde el envío de esta invitación. Al ingresar dentro de ese plazo, su cuenta quedará validada y podrá seguir usando esta misma contraseña en sus próximos accesos. Si no ingresa a tiempo, deberá solicitar una nueva invitación.
+{% endif %}
+
+Le solicitamos mantener sus credenciales en reserva. Durante el evento se informarán las instrucciones y el período habilitado para votar.
+
+Agradecemos su participación en esta instancia académica y esperamos contar con su presencia.
+
+Atentamente,
+Organización de la Exposición de Proyectos
+Carrera de Ingeniería Civil Informática
+Muestra académica de proyectos
+{% endautoescape %}

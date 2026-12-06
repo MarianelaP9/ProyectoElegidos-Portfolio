@@ -1,0 +1,3 @@
+# Contrato de la instalación independiente
+
+Se conservan rutas, respuestas, estados, permisos, transacciones, idempotencia y unicidad de votos del commit de referencia. La inscripción sigue admitiendo exclusivamente un dominio académico; STUDENT_EMAIL_DOMAIN y VITE_STUDENT_EMAIL_DOMAIN lo configuran (demo: campus.example.test). El catálogo conserva validación HTTPS y una lista explícita de dominios de procedencia, configurable en ACADEMIC_SOURCE_HOSTS. Las cookies tienen nombres propios por instalación; el token CSRF enmascarado y su intercambio permanecen iguales. No se expone una base original ni se utilizan servicios externos. Los cambios no introducen un backend simulado.

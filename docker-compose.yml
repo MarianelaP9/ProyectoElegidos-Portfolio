@@ -1,0 +1,65 @@
+name: ${COMPOSE_PROJECT_NAME:?Run python scripts/init_env.py first}
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate local credentials}
+    volumes: [postgres_data:/var/lib/postgresql]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+  backend:
+    build: ./backend
+    image: ${COMPOSE_PROJECT_NAME}-backend
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: '5432'
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Generate local credentials}
+      GUNICORN_WORKERS: '2'
+    volumes:
+      - media:/app/media
+      - private_media:/app/media-privada
+    depends_on:
+      db: {condition: service_healthy}
+      mailpit: {condition: service_started}
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/api/health/",timeout=4)']
+      interval: 10s
+      timeout: 6s
+      retries: 30
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_STUDENT_EMAIL_DOMAIN: ${STUDENT_EMAIL_DOMAIN:-campus.example.test}
+    image: ${COMPOSE_PROJECT_NAME}-frontend
+    ports:
+      - '127.0.0.1:${FRONTEND_PORT:-5190}:80'
+      - '127.0.0.1:${BACKEND_PORT:-8090}:8000'
+      - '127.0.0.1:${MAILPIT_PORT:-8028}:8025'
+    networks: [default, host_access]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, --spider, 'http://127.0.0.1/']
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+networks:
+  default: {internal: true}
+  host_access: {driver: bridge}
+volumes:
+  postgres_data:
+  media:
+  private_media:

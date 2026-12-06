@@ -1,0 +1,41 @@
+.pe-guide { margin-top: 42px; scroll-margin-top: 30px; }
+.pe-guide-heading { max-width: 700px; margin-bottom: 24px; }
+.pe-guide .pe-guide-eyebrow { margin-bottom: 9px; color: var(--pe-red-dark); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; }
+.pe-guide-heading h2 { margin: 0 0 10px; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.15; letter-spacing: -.7px; }
+.pe-guide-heading > p:last-child { margin-bottom: 0; color: #566171; font-size: 15px; line-height: 1.7; }
+.pe-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.pe-guide-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(20px, 2.2vw, 32px); border: 1px solid var(--pe-border); border-top: 4px solid var(--pe-red); border-radius: 14px; background: #fff; box-shadow: 0 4px 16px #20232b06; }
+.pe-guide-card-guests { border-top-color: var(--pe-charcoal); }
+.pe-guide-card-heading { display: flex; align-items: center; gap: 14px; padding-bottom: 24px; border-bottom: 1px solid var(--pe-border); }
+.pe-guide-icon { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 13px; color: var(--pe-red-dark); background: #fcecef; }
+.pe-guide-card-guests .pe-guide-icon { color: #343840; background: #eff1f5; }
+.pe-guide .pe-guide-label { margin: 0 0 5px; font-size: 10px; font-weight: 750; letter-spacing: 1px; color: #596373; }
+.pe-guide-card-heading h3 { margin: 0; font-size: 23px; letter-spacing: -.4px; }
+.pe-guide-steps { display: grid; gap: 25px; margin: 26px 0; padding: 0; list-style: none; }
+.pe-guide-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: start; gap: 13px; }
+.pe-guide-step-number { display: grid; place-items: center; height: 34px; border: 1px solid #f1cdd3; border-radius: 50%; color: var(--pe-red-dark); background: #fff8f9; font-size: 12px; font-weight: 800; }
+.pe-guide-card-guests .pe-guide-step-number { border-color: #dce1e8; background: #f7f8fa; color: #3f4754; }
+.pe-guide-steps h4, .pe-guide-help h4 { margin: 4px 0 7px; font-size: 15px; line-height: 1.35; }
+.pe-guide-steps p { margin-bottom: 0; color: #566171; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.pe-guide-steps strong { font-weight: 650; color: #343b47; }
+.pe-guide-help { display: flex; align-items: start; gap: 10px; margin-top: auto; padding: 16px; border-radius: 9px; background: #f7f8fa; color: #4c5665; }
+.pe-guide-help > svg { flex-shrink: 0; margin-top: 3px; }
+.pe-guide-help h4 { margin-top: 0; font-size: 13px; }
+.pe-guide-help p { margin-bottom: 0; font-size: 12px; line-height: 1.7; }
+.pe-guide .pe-guide-button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; margin-top: 20px; padding: 12px 16px; border: 1px solid var(--pe-red-dark); border-radius: 8px; background: var(--pe-red-dark); color: #fff; font-size: 13px; font-weight: 700; }
+.pe-guide .pe-guide-button:hover { background: #710918; }
+.pe-guide-card-guests .pe-guide-button { border-color: #cdd3dc; background: #fff; color: var(--pe-charcoal); }
+.pe-guide-card-guests .pe-guide-button:hover { background: #f1f3f6; }
+.pe-guide-reminder { display: flex; align-items: center; gap: 16px; margin-top: 20px; padding: 22px 26px; border: 1px solid #e7d8dc; border-radius: 12px; background: #fcf4f5; }
+.pe-guide-reminder-icon { flex-shrink: 0; color: var(--pe-red-dark); }
+.pe-guide-reminder h3 { margin: 0 0 5px; font-size: 16px; }
+.pe-guide-reminder p { margin-bottom: 0; color: #575261; font-size: 13px; line-height: 1.7; }
+@media (max-width: 900px) {
+  .pe-guide-grid { grid-template-columns: minmax(0, 1fr); }
+  .pe-guide { margin-top: 32px; }
+}
+@media (max-width: 480px) {
+  .pe-guide-reminder { align-items: start; padding: 18px; gap: 12px; }
+  .pe-guide-card { padding: 20px; }
+  .pe-guide-steps li { gap: 10px; }
+}

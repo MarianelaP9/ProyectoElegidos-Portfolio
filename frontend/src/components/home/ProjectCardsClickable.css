@@ -1,0 +1,40 @@
+/* La ficha ocupa su propia zona; las acciones hermanas conservan su clic. */
+.pe-project-card-full-link,
+.pe-catalog-card-full-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100%;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pe-project-card-full-link:hover,
+.pe-project-card-full-link:focus-visible,
+.pe-catalog-card-full-link:hover,
+.pe-catalog-card-full-link:focus-visible {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pe-project-card-full-link .pe-project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.pe-project-card-full-link .pe-project-bottom { margin-top: auto; }
+
+.pe-project-card-full-link:hover h3,
+.pe-project-card-full-link:focus-visible h3 { color: #b51327; }
+.pe-project-card-full-link:hover .pe-card-arrow,
+.pe-project-card-full-link:focus-visible .pe-card-arrow {
+  background: #fff0f2;
+  color: #980c1d;
+}
+
+.pe-catalog-card-full-link:hover h3,
+.pe-catalog-card-full-link:focus-visible h3 { color: #ba172b; }
+.pe-catalog-card-full-link:hover .pe-catalog-card-action,
+.pe-catalog-card-full-link:focus-visible .pe-catalog-card-action { color: #8e1023; }
